@@ -1,0 +1,460 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   MediKids — Native Mobile Design System
+   ═══════════════════════════════════════════ */
+
+/* ── Base ── */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #1e293b;
+  color: #0f172a;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior-y: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* ── Phone Frame Container ── */
+#root {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: #f8fafc;
+  position: relative;
+}
+
+@media (min-width: 500px) {
+  body {
+    align-items: center;
+    padding: 16px 0;
+  }
+
+  #root {
+    min-height: auto;
+    height: 90vh;
+    max-height: 860px;
+    border-radius: 44px;
+    border: 10px solid #0f172a;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 2px #334155,
+      0 25px 60px rgba(0, 0, 0, 0.4),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* ── App Shell Layout (flex column) ── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  position: relative; /* Anchor for centered modals */
+}
+
+@media (min-width: 500px) {
+  .app-shell {
+    height: 100%;
+    border-radius: 34px;
+  }
+}
+
+/* ── Status Bar ── */
+.status-bar {
+  display: none;
+}
+
+@media (min-width: 500px) {
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px 4px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    flex-shrink: 0;
+  }
+
+  .status-bar-icons {
+    display: flex;
+    gap: 6px;
+    opacity: 0.7;
+  }
+}
+
+/* ── Offline Banner ── */
+.offline-banner {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 16px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ── App Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.app-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #10b981;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+/* ── Main Content Area ── */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 16px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar but keep functionality */
+.app-main::-webkit-scrollbar {
+  display: none;
+}
+
+.app-main {
+  scrollbar-width: none;
+}
+
+/* ── Bottom Navigation ── */
+.app-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.app-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 150ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+}
+
+.app-nav-item-active {
+  color: #10b981;
+}
+
+.app-nav-item-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2.5px;
+  background: #10b981;
+  border-radius: 0 0 4px 4px;
+}
+
+/* ═══════════════════════════════════════════
+   Components
+   ═══════════════════════════════════════════ */
+
+/* ── Primary Button ── */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  min-height: 52px;
+  border: 0;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, opacity 100ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  letter-spacing: -0.2px;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Secondary Button ── */
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  min-height: 48px;
+  border: 1.5px solid #e2e8f0;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 100ms ease, background 100ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+  background: #f8fafc;
+}
+
+/* ── Input ── */
+.input {
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  background: #ffffff;
+  font-size: 15px;
+  color: #0f172a;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+/* ── Card ── */
+.card {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  padding: 16px;
+}
+
+/* ── Dose Card ── */
+.dose-card {
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  padding: 16px;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dose-card-overdue {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  animation: overduePulse 2s infinite ease-in-out;
+}
+
+/* ── Success Pulse ── */
+.btn-success-pulse {
+  animation: successPop 420ms ease;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+}
+
+/* ── Pill Link ── */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #d1fae5;
+  background: #ecfdf5;
+  color: #047857;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 100ms ease;
+}
+
+.pill-link:active {
+  background: #d1fae5;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; /* Center in screen on mobile */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 24px;
+}
+
+@media (min-width: 500px) {
+  .modal-overlay {
+    position: absolute; /* Keep inside phone frame on desktop */
+  }
+}
+
+.modal-card {
+  width: calc(100% - 48px);
+  max-width: 340px;
+  border-radius: 28px;
+  background: #ffffff;
+  padding: 24px;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: modalScaleIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 1001;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── FAB (Floating Action Button) ── */
+.fab {
+  position: absolute;
+  right: 16px;
+  bottom: 72px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 30;
+  transition: transform 100ms ease;
+}
+
+.fab:active {
+  transform: scale(0.92);
+}
+
+/* ═══════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════ */
+
+@keyframes overduePulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.03);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Page Transitions
+   ═══════════════════════════════════════════ */
+
+.page-enter {
+  animation: pageIn 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

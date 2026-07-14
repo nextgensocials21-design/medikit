@@ -1,0 +1,16 @@
+{
+  "name": "MediKids",
+  "short_name": "MediKids",
+  "description": "Shared medication log for families and caregivers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
